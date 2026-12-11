@@ -1,0 +1,97 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Banner from '../components/Banner.astro';
+import { t } from '../i18n/ui';
+import { alternatePath, localizedPath } from '../lib/i18n';
+import type { Lang } from '../lib/types';
+
+interface Props {
+  lang: Lang;
+  /** Path without language prefix, e.g. "/contact/". */
+  path: string;
+  title: string;
+  description?: string;
+  noindex?: boolean;
+  /** Set when English was requested but Romanian content is displayed. */
+  fallback?: boolean;
+  /** Pagefind indexes only pages that opt in. */
+  indexed?: boolean;
+}
+const { lang, path, title, description, noindex, fallback, indexed = true } = Astro.props;
+const site = Astro.site ?? new URL('https://scoala-herastrau.vercel.app');
+const self = new URL(localizedPath(path, lang), site).href;
+const roUrl = new URL(localizedPath(path, 'ro'), site).href;
+const enUrl = new URL(localizedPath(path, 'en'), site).href;
+const fullTitle = path === '/' ? title : `${title} · Școala Herăstrău`;
+const desc = description ?? t(lang, 'heroText');
+const ldJson = {
+  '@context': 'https://schema.org',
+  '@type': 'School',
+  name: 'Școala Gimnazială Nr. 12 „Herăstrău”',
+  url: site.href,
+  telephone: '+40212326613',
+  email: 'scoala12@gmail.com',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Strada Borșa 27',
+    addressLocality: 'București',
+    addressRegion: 'Sector 1',
+    addressCountry: 'RO',
+  },
+};
+---
+
+<!doctype html>
+<html lang={lang === 'ro' ? 'ro' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={self} />
+    <link rel="alternate" hreflang="ro" href={roUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={roUrl} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={self} />
+    <link rel="icon" href="/logo.png" type="image/png" />
+    <script is:inline>
+      (function () {
+        var s = null;
+        try {
+          s = localStorage.getItem('theme');
+        } catch (e) {}
+        var dark = s ? s === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(ldJson)} />
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <a class="skip-link" href="#main">{t(lang, 'skip')}</a>
+    <Banner lang={lang} />
+    <Header lang={lang} path={path} />
+    <main id="main" class="flex-1" data-pagefind-body={indexed ? '' : undefined} tabindex="-1">
+      {
+        fallback && (
+          <p
+            class="wrap mt-4 rounded-xl bg-yellow text-on-yellow px-4 py-2 font-bold"
+            role="status"
+          >
+            {t(lang, 'fallbackNotice')}
+          </p>
+        )
+      }
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

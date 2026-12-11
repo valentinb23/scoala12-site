@@ -1,0 +1,55 @@
+---
+import { getSettings } from '../lib/content';
+import { localizedPath, pick } from '../lib/i18n';
+import { t } from '../i18n/ui';
+import type { Lang } from '../lib/types';
+
+const { lang } = Astro.props as { lang: Lang };
+const s = getSettings();
+---
+
+<footer class="mt-16 bg-card border-t border-line">
+  <div class="wrap grid gap-8 py-10 md:grid-cols-3">
+    <div>
+      <p class="font-extrabold text-lg">{s.name}</p>
+      <address class="not-italic mt-2 text-muted">{s.address}</address>
+      <p class="mt-1">
+        <a class="underline" href={`tel:${s.phone.replace(/\D/g, '')}`}>{s.phone}</a><br />
+        <a class="underline" href={`mailto:${s.email}`}>{s.email}</a>
+      </p>
+    </div>
+    <div>
+      <p class="font-extrabold">{t(lang, 'schedule')}</p>
+      <ul class="mt-2 text-muted">
+        {
+          s.schedule.map((d) => (
+            <li>
+              {d.day[lang]}: {d.hours[lang]}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div>
+      <p class="font-extrabold">Link-uri</p>
+      <ul class="mt-2 space-y-1">
+        <li>
+          <a class="underline" href={localizedPath('/inscriere/', lang)}
+            >{t(lang, 'enrollTitle')}</a>
+        </li>
+        <li>
+          <a class="underline" href={localizedPath('/documente/', lang)}>{t(lang, 'documents')}</a>
+        </li>
+        <li>
+          <a class="underline" href={localizedPath('/confidentialitate/', lang)}
+            >{t(lang, 'privacy')}</a>
+        </li>
+        <li><a class="underline" href="https://scoala12bucuresti.ro/">{t(lang, 'archive')}</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="wrap pb-8 text-sm text-muted">
+    © {new Date().getFullYear()}
+    {s.name}. {t(lang, 'rights')}
+  </p>
+</footer>

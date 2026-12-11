@@ -1,0 +1,118 @@
+import type { Lang } from '../lib/types';
+
+/** UI strings. English is an AI draft pending review by the school's English teacher (task 7). */
+const ui = {
+  skip: { ro: 'Sari la conținut', en: 'Skip to content' },
+  menu: { ro: 'Meniu', en: 'Menu' },
+  close: { ro: 'Închide', en: 'Close' },
+  theme: { ro: 'Schimbă tema', en: 'Toggle theme' },
+  language: { ro: 'Limba', en: 'Language' },
+  search: { ro: 'Căutare', en: 'Search' },
+  searchPlaceholder: { ro: 'Caută în site…', en: 'Search the site…' },
+  searchEmpty: { ro: 'Niciun rezultat.', en: 'No results.' },
+  searchNeedsBuild: {
+    ro: 'Căutarea funcționează în versiunea publicată a site-ului.',
+    en: 'Search works in the published version of the site.',
+  },
+  homeLabel: { ro: 'Acasă', en: 'Home' },
+  fallbackNotice: {
+    ro: 'Această pagină nu este încă disponibilă în engleză.',
+    en: 'This page is not yet available in English. Showing the Romanian version.',
+  },
+  heroTitle: { ro: 'Bine ai venit la Herăstrău!', en: 'Welcome to Herăstrău School!' },
+  heroText: {
+    ro: 'O școală caldă, în care copiii învață cu curiozitate și încredere, în inima Sectorului 1.',
+    en: 'A warm school where children learn with curiosity and confidence, in the heart of Sector 1.',
+  },
+  enrollCta: { ro: 'Înscrie-ți copilul', en: 'Enroll your child' },
+  enrollTitle: { ro: 'Înscriere', en: 'Enrollment' },
+  enrollYear: { ro: 'Clasa pregătitoare', en: 'Preparatory class' },
+  stepsTitle: { ro: 'Pașii înscrierii', en: 'Enrollment steps' },
+  docsTitle: { ro: 'Documente', en: 'Documents' },
+  admissionTitle: { ro: 'Admitere în clasa a V-a', en: 'Admission to 5th grade' },
+  helpline: {
+    ro: 'Ai nevoie de ajutor? Sună la secretariat',
+    en: 'Need help? Call the secretariat',
+  },
+  latestNews: { ro: 'Ultimele noutăți', en: 'Latest news' },
+  allNews: { ro: 'Toate noutățile', en: 'All news' },
+  news: { ro: 'Noutăți', en: 'News' },
+  events: { ro: 'Evenimente', en: 'Events' },
+  upcoming: { ro: 'Evenimente viitoare', en: 'Upcoming events' },
+  noEvents: { ro: 'Nu sunt evenimente programate.', en: 'No events scheduled.' },
+  attachments: { ro: 'Atașamente', en: 'Attachments' },
+  readMore: { ro: 'Citește mai mult', en: 'Read more' },
+  prev: { ro: 'Înapoi', en: 'Previous' },
+  next: { ro: 'Înainte', en: 'Next' },
+  page: { ro: 'Pagina', en: 'Page' },
+  teachers: { ro: 'Profesori', en: 'Teachers' },
+  teachersSearch: { ro: 'Caută după nume sau materie', en: 'Search by name or subject' },
+  allLevels: { ro: 'Toate ciclurile', en: 'All levels' },
+  levelConducere: { ro: 'Conducere', en: 'Management' },
+  levelPrimar: { ro: 'Învățământ primar', en: 'Primary' },
+  levelGimnazial: { ro: 'Învățământ gimnazial', en: 'Lower secondary' },
+  documents: { ro: 'Documente publice', en: 'Public documents' },
+  allCategories: { ro: 'Toate categoriile', en: 'All categories' },
+  allYears: { ro: 'Toți anii', en: 'All years' },
+  download: { ro: 'Descarcă', en: 'Download' },
+  noResults: { ro: 'Nu am găsit nimic.', en: 'Nothing found.' },
+  gallery: { ro: 'Galerie foto', en: 'Photo gallery' },
+  ensembles: { ro: 'Ansambluri', en: 'Ensembles' },
+  magazine: { ro: 'Revista școlii', en: 'School magazine' },
+  openPdf: { ro: 'Deschide revista (PDF)', en: 'Open magazine (PDF)' },
+  playVideo: { ro: 'Redă videoclipul', en: 'Play video' },
+  videoNote: {
+    ro: 'Videoclipul se încarcă de pe YouTube doar după ce apeși.',
+    en: 'The video loads from YouTube only after you press play.',
+  },
+  noMedia: {
+    ro: 'Fotografiile și filmele vor fi adăugate după aprobarea directorului.',
+    en: 'Photos and videos will be added once approved by the principal.',
+  },
+  contact: { ro: 'Contact', en: 'Contact' },
+  address: { ro: 'Adresă', en: 'Address' },
+  phone: { ro: 'Telefon', en: 'Phone' },
+  email: { ro: 'E-mail', en: 'Email' },
+  schedule: { ro: 'Program cu publicul', en: 'Public hours' },
+  map: { ro: 'Hartă', en: 'Map' },
+  openMap: { ro: 'Deschide harta', en: 'Open map' },
+  formName: { ro: 'Nume', en: 'Name' },
+  formEmail: { ro: 'E-mail', en: 'Email' },
+  formMessage: { ro: 'Mesaj', en: 'Message' },
+  formSend: { ro: 'Trimite mesajul', en: 'Send message' },
+  formThanks: { ro: 'Mulțumim! Am primit mesajul.', en: 'Thank you! We received your message.' },
+  formError: {
+    ro: 'Ceva nu a mers. Încearcă din nou sau sună la secretariat.',
+    en: 'Something went wrong. Try again or call the secretariat.',
+  },
+  formConsent: {
+    ro: 'Sunt de acord cu prelucrarea datelor conform notei GDPR.',
+    en: 'I agree to my data being processed as described in the GDPR notice.',
+  },
+  newsletter: { ro: 'Abonează-te la noutăți', en: 'Subscribe to news' },
+  newsletterText: {
+    ro: 'Primești un e-mail de confirmare. Te poți dezabona oricând.',
+    en: 'You will get a confirmation email. You can unsubscribe at any time.',
+  },
+  subscribe: { ro: 'Abonează-mă', en: 'Subscribe' },
+  newsletterThanks: {
+    ro: 'Verifică e-mailul și confirmă abonarea.',
+    en: 'Check your email and confirm your subscription.',
+  },
+  about: { ro: 'Despre școală', en: 'About the school' },
+  archive: { ro: 'Arhivă (site vechi)', en: 'Archive (old site)' },
+  privacy: { ro: 'Confidențialitate', en: 'Privacy' },
+  notFoundTitle: { ro: 'Pagina nu a fost găsită', en: 'Page not found' },
+  notFoundText: {
+    ro: 'Poate a fost mutată. Încearcă pagina principală sau căutarea.',
+    en: 'It may have moved. Try the home page or search.',
+  },
+  rights: { ro: 'Toate drepturile rezervate.', en: 'All rights reserved.' },
+  tollFree: { ro: 'TelVerde înscrieri', en: 'Enrollment helpline' },
+} as const;
+
+export type UiKey = keyof typeof ui;
+
+export const t = (lang: Lang, key: UiKey): string => ui[key][lang];
+export const uiKeys = Object.keys(ui) as UiKey[];
+export const uiDict = ui;

@@ -1,0 +1,638 @@
+[
+  {
+    "id": "t1",
+    "name": "Sideriaș Marioara",
+    "level": "conducere",
+    "subjects": ["Director"]
+  },
+  {
+    "id": "t2",
+    "name": "Nicolae Adriana",
+    "level": "conducere",
+    "subjects": ["Director adjunct"]
+  },
+  {
+    "id": "t3",
+    "name": "Ghindaru Maricica",
+    "level": "gimnazial",
+    "subjects": ["Limba Română"]
+  },
+  {
+    "id": "t4",
+    "name": "Boboc Oana Andreea",
+    "level": "gimnazial",
+    "subjects": ["Limba Română"]
+  },
+  {
+    "id": "t5",
+    "name": "Alexe Flory Elisa",
+    "level": "gimnazial",
+    "subjects": ["Limba Română"]
+  },
+  {
+    "id": "t6",
+    "name": "Pamacai Liudmila",
+    "level": "gimnazial",
+    "subjects": ["Limba Română"]
+  },
+  {
+    "id": "t7",
+    "name": "Ruse Zoica",
+    "level": "gimnazial",
+    "subjects": ["Limba Română"]
+  },
+  {
+    "id": "t8",
+    "name": "Stroea Cristina",
+    "level": "gimnazial",
+    "subjects": ["Limba Română"]
+  },
+  {
+    "id": "t9",
+    "name": "Camber Mariana",
+    "level": "gimnazial",
+    "subjects": ["Limba Română"]
+  },
+  {
+    "id": "t10",
+    "name": "Neagu Simona",
+    "level": "gimnazial",
+    "subjects": ["Limba Latină"]
+  },
+  {
+    "id": "t11",
+    "name": "Gavrilescu Ioana Eugenia",
+    "level": "gimnazial",
+    "subjects": ["Limba Engleză"]
+  },
+  {
+    "id": "t12",
+    "name": "Burlacu Georgiana Daniela",
+    "level": "gimnazial",
+    "subjects": ["Limba Engleză"]
+  },
+  {
+    "id": "t13",
+    "name": "Tatulea Raluca",
+    "level": "gimnazial",
+    "subjects": ["Limba Engleză"]
+  },
+  {
+    "id": "t14",
+    "name": "Gue Mariana",
+    "level": "gimnazial",
+    "subjects": ["Limba Engleză"]
+  },
+  {
+    "id": "t15",
+    "name": "Cuptor Carmen",
+    "level": "gimnazial",
+    "subjects": ["Limba Engleză"]
+  },
+  {
+    "id": "t16",
+    "name": "Roşu Livia",
+    "level": "gimnazial",
+    "subjects": ["Limba Engleză"]
+  },
+  {
+    "id": "t17",
+    "name": "Gălbează Alexandra",
+    "level": "gimnazial",
+    "subjects": ["Limba Engleză"]
+  },
+  {
+    "id": "t18",
+    "name": "Duta Gabriela",
+    "level": "gimnazial",
+    "subjects": ["Limba Franceză"]
+  },
+  {
+    "id": "t19",
+    "name": "Iacob Iulia Minodora",
+    "level": "gimnazial",
+    "subjects": ["Limba Franceză"]
+  },
+  {
+    "id": "t20",
+    "name": "Malleschitz Elena Gabriela",
+    "level": "gimnazial",
+    "subjects": ["Limba Franceză"]
+  },
+  {
+    "id": "t21",
+    "name": "Voica Consuela Luiza",
+    "level": "gimnazial",
+    "subjects": ["Matematică"]
+  },
+  {
+    "id": "t22",
+    "name": "Leșe Adriana Maria",
+    "level": "gimnazial",
+    "subjects": ["Matematică"]
+  },
+  {
+    "id": "t23",
+    "name": "Codrici Andrei Florentin",
+    "level": "gimnazial",
+    "subjects": ["Matematică"]
+  },
+  {
+    "id": "t24",
+    "name": "Ifrim Geanina",
+    "level": "gimnazial",
+    "subjects": ["Matematică"]
+  },
+  {
+    "id": "t25",
+    "name": "Stoica Cristina Mariana",
+    "level": "gimnazial",
+    "subjects": ["Matematică"]
+  },
+  {
+    "id": "t26",
+    "name": "Tamaș Carmen Daniela",
+    "level": "gimnazial",
+    "subjects": ["Matematică"]
+  },
+  {
+    "id": "t27",
+    "name": "Tilă Estera Elisa",
+    "level": "gimnazial",
+    "subjects": ["Matematică"]
+  },
+  {
+    "id": "t28",
+    "name": "Broască-Lupașcu Gabriela",
+    "level": "gimnazial",
+    "subjects": ["Fizică"]
+  },
+  {
+    "id": "t29",
+    "name": "Petrică Anemona",
+    "level": "gimnazial",
+    "subjects": ["Fizică"]
+  },
+  {
+    "id": "t30",
+    "name": "Dumitrescu Răzvan",
+    "level": "gimnazial",
+    "subjects": ["Fizică"]
+  },
+  {
+    "id": "t31",
+    "name": "Sideriaş Marioara",
+    "level": "gimnazial",
+    "subjects": ["Chimie"]
+  },
+  {
+    "id": "t32",
+    "name": "Mănescu Irinel Grațiela",
+    "level": "gimnazial",
+    "subjects": ["Chimie"]
+  },
+  {
+    "id": "t33",
+    "name": "Nistor Liliana Luminița",
+    "level": "gimnazial",
+    "subjects": ["Biologie"]
+  },
+  {
+    "id": "t34",
+    "name": "Cernea Oana Mihaela",
+    "level": "gimnazial",
+    "subjects": ["Biologie"]
+  },
+  {
+    "id": "t35",
+    "name": "Paraschiv Lorena",
+    "level": "gimnazial",
+    "subjects": ["Biologie"]
+  },
+  {
+    "id": "t36",
+    "name": "Popescu Mihaela",
+    "level": "gimnazial",
+    "subjects": ["Geografie"]
+  },
+  {
+    "id": "t37",
+    "name": "Rus Dana Mariana",
+    "level": "gimnazial",
+    "subjects": ["Geografie"]
+  },
+  {
+    "id": "t38",
+    "name": "Bogatu Alin",
+    "level": "gimnazial",
+    "subjects": ["Geografie"]
+  },
+  {
+    "id": "t39",
+    "name": "Drăguşanu Violeta",
+    "level": "gimnazial",
+    "subjects": ["Istorie"]
+  },
+  {
+    "id": "t40",
+    "name": "Focsa Iulia Loredana",
+    "level": "gimnazial",
+    "subjects": ["Istorie"]
+  },
+  {
+    "id": "t41",
+    "name": "Bunea Andreea Georgiana",
+    "level": "gimnazial",
+    "subjects": ["Istorie"]
+  },
+  {
+    "id": "t42",
+    "name": "Vlanga Irina",
+    "level": "gimnazial",
+    "subjects": ["Istorie"]
+  },
+  {
+    "id": "t43",
+    "name": "Mocanu Manuela",
+    "level": "gimnazial",
+    "subjects": ["Religie"]
+  },
+  {
+    "id": "t44",
+    "name": "Stanciu Teodor Costel",
+    "level": "gimnazial",
+    "subjects": ["Religie"]
+  },
+  {
+    "id": "t45",
+    "name": "Dinca Mirela Maria",
+    "level": "gimnazial",
+    "subjects": ["Religie"]
+  },
+  {
+    "id": "t46",
+    "name": "Florescu Maria",
+    "level": "gimnazial",
+    "subjects": ["Religie"]
+  },
+  {
+    "id": "t47",
+    "name": "Oprea Emanuel",
+    "level": "gimnazial",
+    "subjects": ["Religie"]
+  },
+  {
+    "id": "t48",
+    "name": "Vârdol Adina",
+    "level": "gimnazial",
+    "subjects": ["Educație Tehnologică"]
+  },
+  {
+    "id": "t49",
+    "name": "Stan Cristina Alexandra",
+    "level": "gimnazial",
+    "subjects": ["Educație Tehnologică"]
+  },
+  {
+    "id": "t50",
+    "name": "Broască-Lupașcu Gabriela",
+    "level": "gimnazial",
+    "subjects": ["T.I.C."]
+  },
+  {
+    "id": "t51",
+    "name": "Vârdol Adina",
+    "level": "gimnazial",
+    "subjects": ["T.I.C."]
+  },
+  {
+    "id": "t52",
+    "name": "Stavri Mihai Anton",
+    "level": "gimnazial",
+    "subjects": ["Educație Fizică"]
+  },
+  {
+    "id": "t53",
+    "name": "Dumitrache Bogdan Gabriel",
+    "level": "gimnazial",
+    "subjects": ["Educație Fizică"]
+  },
+  {
+    "id": "t54",
+    "name": "Goudarzi Ofelia Florentina",
+    "level": "gimnazial",
+    "subjects": ["Educație Fizică"]
+  },
+  {
+    "id": "t55",
+    "name": "Marinescu Ana Loredana",
+    "level": "gimnazial",
+    "subjects": ["Educație Fizică"]
+  },
+  {
+    "id": "t56",
+    "name": "Enescu Anca Iulia",
+    "level": "gimnazial",
+    "subjects": ["Educație Fizică"]
+  },
+  {
+    "id": "t57",
+    "name": "Popovici Lorena",
+    "level": "gimnazial",
+    "subjects": ["Educație Fizică"]
+  },
+  {
+    "id": "t58",
+    "name": "Filip Mihai",
+    "level": "gimnazial",
+    "subjects": ["Educație Fizică"]
+  },
+  {
+    "id": "t59",
+    "name": "Ţepuş Ilenuţa",
+    "level": "gimnazial",
+    "subjects": ["Educație Fizică"]
+  },
+  {
+    "id": "t60",
+    "name": "Moruzi Cristina",
+    "level": "gimnazial",
+    "subjects": ["Educatie Plastica"]
+  },
+  {
+    "id": "t61",
+    "name": "Călin Florin",
+    "level": "gimnazial",
+    "subjects": ["Educatie Plastica"]
+  },
+  {
+    "id": "t62",
+    "name": "Pitic Rodica",
+    "level": "gimnazial",
+    "subjects": ["Educație Muzicală"]
+  },
+  {
+    "id": "t63",
+    "name": "Tucă Luminiţa Petronela",
+    "level": "gimnazial",
+    "subjects": ["Educație Muzicală"]
+  },
+  {
+    "id": "t64",
+    "name": "Tomescu Mădălina",
+    "level": "gimnazial",
+    "subjects": ["Educatie Civica"]
+  },
+  {
+    "id": "t65",
+    "name": "Cerchez Adela Maria",
+    "level": "gimnazial",
+    "subjects": ["Educatie Civica"]
+  },
+  {
+    "id": "t66",
+    "name": "Chiriţescu Gabriela",
+    "level": "gimnazial",
+    "subjects": ["Educatie Civica"]
+  },
+  {
+    "id": "t67",
+    "name": "Oprescu Raluca",
+    "level": "gimnazial",
+    "subjects": ["Educatie Civica"]
+  },
+  {
+    "id": "t68",
+    "name": "Oprescu Raluca",
+    "level": "gimnazial",
+    "subjects": ["Alte catedre"]
+  },
+  {
+    "id": "t69",
+    "name": "Tudose Cerasela",
+    "level": "gimnazial",
+    "subjects": ["Alte catedre"]
+  },
+  {
+    "id": "t70",
+    "name": "Cotleanu Elena Ramona",
+    "level": "primar",
+    "subjects": ["Clasa pregătitoare A"]
+  },
+  {
+    "id": "t71",
+    "name": "Petrache Elena",
+    "level": "primar",
+    "subjects": ["Clasa pregătitoare B"]
+  },
+  {
+    "id": "t72",
+    "name": "Șerban Cristina Mihaela",
+    "level": "primar",
+    "subjects": ["Clasa pregătitoare C"]
+  },
+  {
+    "id": "t73",
+    "name": "Lefter Adriana Elena",
+    "level": "primar",
+    "subjects": ["Clasa pregătitoare D"]
+  },
+  {
+    "id": "t74",
+    "name": "Popa Florentina Dita",
+    "level": "primar",
+    "subjects": ["Clasa pregătitoare E"]
+  },
+  {
+    "id": "t75",
+    "name": "Nedelcu Andra",
+    "level": "primar",
+    "subjects": ["Clasa pregătitoare F"]
+  },
+  {
+    "id": "t76",
+    "name": "Ghera Nicoleta",
+    "level": "primar",
+    "subjects": ["Clasa pregătitoare G"]
+  },
+  {
+    "id": "t77",
+    "name": "Strugariu Doina",
+    "level": "primar",
+    "subjects": ["Clasa pregătitoare H"]
+  },
+  {
+    "id": "t78",
+    "name": "Zelgin Laurenția",
+    "level": "primar",
+    "subjects": ["Clasa I A"]
+  },
+  {
+    "id": "t79",
+    "name": "Barbu Elena",
+    "level": "primar",
+    "subjects": ["Clasa I B"]
+  },
+  {
+    "id": "t80",
+    "name": "Zamfir Cristinel Ion",
+    "level": "primar",
+    "subjects": ["Clasa I C"]
+  },
+  {
+    "id": "t81",
+    "name": "Medaru Olimpia",
+    "level": "primar",
+    "subjects": ["Clasa I D"]
+  },
+  {
+    "id": "t82",
+    "name": "Chiriac Andreea Iulia",
+    "level": "primar",
+    "subjects": ["Clasa I E"]
+  },
+  {
+    "id": "t83",
+    "name": "Stanciu Denisa",
+    "level": "primar",
+    "subjects": ["Clasa I F"]
+  },
+  {
+    "id": "t84",
+    "name": "Dragomir Grațiela",
+    "level": "primar",
+    "subjects": ["Clasa I G"]
+  },
+  {
+    "id": "t85",
+    "name": "Florea Zoea",
+    "level": "primar",
+    "subjects": ["Clasa I H"]
+  },
+  {
+    "id": "t86",
+    "name": "Tălăpănescu Andreea Domniţa",
+    "level": "primar",
+    "subjects": ["Clasa I I"]
+  },
+  {
+    "id": "t87",
+    "name": "Nedelcu Ionela Victorița",
+    "level": "primar",
+    "subjects": ["Clasa II A"]
+  },
+  {
+    "id": "t88",
+    "name": "Sava Irina",
+    "level": "primar",
+    "subjects": ["Clasa II B"]
+  },
+  {
+    "id": "t89",
+    "name": "Grigorescu Aurelia",
+    "level": "primar",
+    "subjects": ["Clasa II C"]
+  },
+  {
+    "id": "t90",
+    "name": "Borțan Sideriaș Alexandra",
+    "level": "primar",
+    "subjects": ["Clasa II D"]
+  },
+  {
+    "id": "t91",
+    "name": "Hriscu Diana Minodora",
+    "level": "primar",
+    "subjects": ["Clasa II E"]
+  },
+  {
+    "id": "t92",
+    "name": "Cosmescu Ioana",
+    "level": "primar",
+    "subjects": ["Clasa II F"]
+  },
+  {
+    "id": "t93",
+    "name": "Pătru Lucian Cătălin",
+    "level": "primar",
+    "subjects": ["Clasa II G"]
+  },
+  {
+    "id": "t94",
+    "name": "Licoiu Emilia Mihaela",
+    "level": "primar",
+    "subjects": ["Clasa III A"]
+  },
+  {
+    "id": "t95",
+    "name": "Ință Lăcrămioara Maria",
+    "level": "primar",
+    "subjects": ["Clasa III B"]
+  },
+  {
+    "id": "t96",
+    "name": "Furtună Camelia Maria",
+    "level": "primar",
+    "subjects": ["Clasa III C"]
+  },
+  {
+    "id": "t97",
+    "name": "Olteanu Georgiana",
+    "level": "primar",
+    "subjects": ["Clasa III D"]
+  },
+  {
+    "id": "t98",
+    "name": "Ifrim Geanina",
+    "level": "primar",
+    "subjects": ["Clasa III E"]
+  },
+  {
+    "id": "t99",
+    "name": "Ursu Irina",
+    "level": "primar",
+    "subjects": ["Clasa III F"]
+  },
+  {
+    "id": "t100",
+    "name": "Popa Nicoleta Alina",
+    "level": "primar",
+    "subjects": ["Clasa III G"]
+  },
+  {
+    "id": "t101",
+    "name": "Nicula Rodica",
+    "level": "primar",
+    "subjects": ["Clasa IV A"]
+  },
+  {
+    "id": "t102",
+    "name": "Nicolae Adriana",
+    "level": "primar",
+    "subjects": ["Clasa IV B"]
+  },
+  {
+    "id": "t103",
+    "name": "Gherghișan Adina Nicoleta",
+    "level": "primar",
+    "subjects": ["Clasa IV C"]
+  },
+  {
+    "id": "t104",
+    "name": "Zamfir Carmen",
+    "level": "primar",
+    "subjects": ["Clasa IV D"]
+  },
+  {
+    "id": "t105",
+    "name": "Dobrescu Gheorghița",
+    "level": "primar",
+    "subjects": ["Clasa IV E"]
+  },
+  {
+    "id": "t106",
+    "name": "Luca Florina Alina",
+    "level": "primar",
+    "subjects": ["Clasa IV F"]
+  }
+]

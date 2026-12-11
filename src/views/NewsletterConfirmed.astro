@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { localizedPath } from '../lib/i18n';
+import type { Lang } from '../lib/types';
+import type { Route } from '../lib/routes';
+
+const { lang, route } = Astro.props as { lang: Lang; route: Route };
+const ro = lang === 'ro';
+---
+
+<Base
+  lang={lang}
+  path={route.path}
+  title={ro ? 'Abonare confirmată' : 'Subscription confirmed'}
+  noindex
+  indexed={false}
+>
+  <div class="wrap max-w-2xl py-16 text-center">
+    <h1 class="text-4xl font-extrabold" id="title">
+      {ro ? 'Abonare confirmată' : 'Subscription confirmed'}
+    </h1>
+    <p class="mt-4 text-lg text-muted">
+      {ro ? 'Mulțumim! Vei primi noutățile școlii.' : 'Thank you! You will receive school news.'}
+    </p>
+    <a class="btn mt-8" href={localizedPath('/', lang)}>{ro ? 'Înapoi acasă' : 'Back home'}</a>
+  </div>
+</Base>

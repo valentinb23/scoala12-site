@@ -1,0 +1,16 @@
+---
+import { t } from '../i18n/ui';
+import type { Lang } from '../lib/types';
+
+const { lang } = Astro.props as { lang: Lang };
+---
+
+<dialog
+  data-lightbox
+  class="m-auto max-w-[95vw] max-h-[95vh] rounded-2xl bg-card p-2 backdrop:bg-black/70"
+>
+  <button type="button" class="btn btn-ghost !py-1 !px-3 mb-2" data-lightbox-close
+    >{t(lang, 'close')}</button
+  >
+  <img src="" alt="" class="max-h-[80vh] max-w-full object-contain" />
+</dialog>

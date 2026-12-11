@@ -1,0 +1,43 @@
+---
+import type { Lang } from '../lib/types';
+import type { Route } from '../lib/routes';
+import Home from '../views/Home.astro';
+import Enrollment from '../views/Enrollment.astro';
+import News from '../views/News.astro';
+import PostView from '../views/PostView.astro';
+import Teachers from '../views/Teachers.astro';
+import Documents from '../views/Documents.astro';
+import Galleries from '../views/Galleries.astro';
+import AlbumView from '../views/AlbumView.astro';
+import Ensembles from '../views/Ensembles.astro';
+import EnsembleView from '../views/EnsembleView.astro';
+import Magazine from '../views/Magazine.astro';
+import Contact from '../views/Contact.astro';
+import Search from '../views/Search.astro';
+import Privacy from '../views/Privacy.astro';
+import ContentPage from '../views/ContentPage.astro';
+import NewsletterConfirmed from '../views/NewsletterConfirmed.astro';
+
+const { lang, route } = Astro.props as { lang: Lang; route: Route };
+const views = {
+  home: Home,
+  enrollment: Enrollment,
+  news: News,
+  post: PostView,
+  teachers: Teachers,
+  documents: Documents,
+  galleries: Galleries,
+  album: AlbumView,
+  ensembles: Ensembles,
+  ensemble: EnsembleView,
+  magazine: Magazine,
+  contact: Contact,
+  search: Search,
+  privacy: Privacy,
+  page: ContentPage,
+  'newsletter-confirmed': NewsletterConfirmed,
+};
+const View = views[route.view];
+---
+
+<View lang={lang} route={route} />

@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import { getEnrollment, getSettings } from '../lib/content';
+import { localizedPath, pick } from '../lib/i18n';
+import { t } from '../i18n/ui';
+import type { Lang } from '../lib/types';
+
+const { lang } = Astro.props as { lang: Lang };
+const e = getEnrollment();
+const s = getSettings();
+const reviewed = Boolean(e.translationReviewed) || import.meta.env.DEV;
+const fallback = lang === 'en' && !reviewed;
+const L = fallback ? 'ro' : lang;
+---
+
+<Base lang={lang} path="/inscriere/" title={`${t(L, 'enrollTitle')} ${e.year}`} fallback={fallback}>
+  <div class="wrap py-10">
+    <h1 class="text-4xl font-extrabold">
+      {t(L, 'enrollTitle')}
+      {t(L, 'enrollYear').toLowerCase()}
+      {e.year}
+    </h1>
+    <p class="mt-2 text-lg text-muted">{pick(e.period, L)}</p>
+
+    <h2 class="mt-10 text-2xl font-extrabold" id="clasa-pregatitoare">{t(L, 'stepsTitle')}</h2>
+    <ol class="mt-4 grid gap-4 md:grid-cols-2">
+      {
+        e.steps.map((st, i) => {
+          const f = (L === 'en' && st.en) || st.ro;
+          return (
+            <li class="card flex gap-4">
+              <span
+                class="grid place-items-center shrink-0 w-10 h-10 rounded-full bg-accent text-on-accent font-extrabold"
+                aria-hidden="true"
+              >
+                {i + 1}
+              </span>
+              <div>
+                <h3 class="font-extrabold text-lg">{f.title}</h3>
+                <p class="text-muted">{f.text}</p>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ol>
+
+    <h2 class="mt-12 text-2xl font-extrabold">{t(L, 'docsTitle')}</h2>
+    <div class="mt-4 grid gap-4 md:grid-cols-2">
+      {
+        e.groups.map((g) => (
+          <section class="card">
+            <h3 class="font-extrabold text-lg">{pick(g.title, L)}</h3>
+            <ul class="mt-2 space-y-2">
+              {g.links.map((l) => (
+                <li>
+                  <a class="text-brand underline" href={l.href} rel="noopener">
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+
+    <p class="mt-8 card bg-yellow text-on-yellow font-bold">
+      {t(L, 'helpline')}: <a class="underline" href={`tel:${s.phone.replace(/\D/g, '')}`}
+        >{s.phone}</a
+      > · {t(L, 'tollFree')}: <a class="underline" href="tel:0800816021">0800 816 021</a>
+    </p>
+
+    <h2 class="mt-12 text-2xl font-extrabold" id="admitere">{t(L, 'admissionTitle')}</h2>
+    <ul class="mt-4 space-y-2">
+      {
+        e.admissions.map((a) => (
+          <li>
+            <a class="text-brand underline font-bold" href={localizedPath(a.href, lang)}>
+              {pick(a.title, L)}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>

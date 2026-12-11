@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import { getDocuments } from '../lib/content';
+import { pick } from '../lib/i18n';
+import { t } from '../i18n/ui';
+import type { Lang } from '../lib/types';
+import type { Route } from '../lib/routes';
+
+const { lang, route } = Astro.props as { lang: Lang; route: Route };
+const docs = getDocuments({ includeArchived: true }).sort((a, b) => b.year.localeCompare(a.year));
+const categories = [...new Set(docs.map((d) => d.category))];
+const years = [...new Set(docs.map((d) => d.year))].sort().reverse();
+---
+
+<Base lang={lang} path={route.path} title={t(lang, 'documents')}>
+  <div class="wrap py-10" data-filter-root>
+    <h1 class="text-4xl font-extrabold">{t(lang, 'documents')}</h1>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <label class="flex-1 min-w-60">
+        <span class="sr-only">{t(lang, 'search')}</span>
+        <input
+          type="search"
+          data-filter="q"
+          placeholder={t(lang, 'search')}
+          class="w-full rounded-full border-2 border-line bg-card px-4 py-2"
+        />
+      </label>
+      <label>
+        <span class="sr-only">{t(lang, 'allCategories')}</span>
+        <select data-filter="category" class="rounded-full border-2 border-line bg-card px-4 py-2">
+          <option value="">{t(lang, 'allCategories')}</option>
+          {categories.map((c) => <option value={c}>{c}</option>)}
+        </select>
+      </label>
+      <label>
+        <span class="sr-only">{t(lang, 'allYears')}</span>
+        <select data-filter="year" class="rounded-full border-2 border-line bg-card px-4 py-2">
+          <option value="">{t(lang, 'allYears')}</option>
+          {years.map((y) => <option value={y}>{y}</option>)}
+        </select>
+      </label>
+    </div>
+    <ul class="mt-6 space-y-3">
+      {
+        docs.map((d) => {
+          const title = pick(d.title, lang, Boolean(d.translationReviewed));
+          const ext = d.href.split('?')[0].split('.').pop()?.toUpperCase();
+          return (
+            <li
+              class="card !p-4 flex flex-wrap items-center justify-between gap-3"
+              data-item
+              data-category={d.category}
+              data-year={d.year}
+              data-text={`${title} ${d.title.ro}`}
+            >
+              <div>
+                <p class="font-extrabold">{title}</p>
+                <p class="text-sm text-muted">
+                  {d.category} · {d.year}
+                  {d.sizeKb ? ` · ${ext} ${d.sizeKb} KB` : ''}
+                </p>
+              </div>
+              <a
+                class="btn !py-2 !px-4"
+                href={d.href}
+                rel="noopener"
+                aria-label={`${t(lang, 'download')}: ${title}`}
+              >
+                {t(lang, 'download')}
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+    <p class="mt-6 text-muted" data-empty hidden>{t(lang, 'noResults')}</p>
+  </div>
+</Base>

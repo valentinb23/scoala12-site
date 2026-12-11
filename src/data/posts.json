@@ -1,0 +1,102 @@
+[
+  {
+    "id": "post-olimpiada-engleza-2026",
+    "slug": "olimpiada-la-limba-engleza-14-03-2026",
+    "date": "2026-03-14",
+    "category": "Concursuri",
+    "ro": {
+      "title": "Olimpiada la Limba engleză – 14.03.2026",
+      "summary": "Subiectele și baremul de la olimpiada de limba engleză din 14 martie 2026.",
+      "bodyHtml": "<p>Găsiți mai jos subiectele și baremul de corectare de la Olimpiada la Limba engleză din 14 martie 2026.</p>"
+    },
+    "en": {
+      "title": "English Language Olympiad – 14.03.2026",
+      "summary": "Test papers and marking scheme from the English Language Olympiad of 14 March 2026.",
+      "bodyHtml": "<p>Below you will find the test papers and the marking scheme from the English Language Olympiad held on 14 March 2026.</p>"
+    },
+    "translationReviewed": false,
+    "attachments": [
+      {
+        "label": "Subiecte engleză olimpiadă 2026",
+        "href": "https://scoala12bucuresti.ro/site/wp-content/uploads/2026/03/Subiecte-engleza-olimpiada-2026.pdf"
+      },
+      {
+        "label": "Barem engleză olimpiadă 2026",
+        "href": "https://scoala12bucuresti.ro/site/wp-content/uploads/2026/03/Barem-engleza-olimpiada-2026.pdf"
+      }
+    ]
+  },
+  {
+    "id": "post-admitere-v-engleza-2026",
+    "slug": "admitere-clasa-a-v-a-engleza-intensiv-2026-2027",
+    "date": "2026-06-15",
+    "category": "Admitere",
+    "ro": {
+      "title": "Examenul pentru admiterea în clasa a V-a – engleză intensiv, 2026–2027",
+      "summary": "Anunțul, repartizarea în săli și programul probei orale.",
+      "bodyHtml": "<p>Documentele pentru examenul de admitere în clasa a V-a cu program intensiv de limba engleză, anul școlar 2026–2027.</p>"
+    },
+    "en": {
+      "title": "Admission exam for 5th grade – intensive English, 2026–2027",
+      "summary": "The announcement, room allocation and oral test schedule.",
+      "bodyHtml": "<p>Documents for the admission exam to the 5th grade with the intensive English programme, school year 2026–2027.</p>"
+    },
+    "translationReviewed": false,
+    "attachments": [
+      {
+        "label": "Anunț",
+        "href": "https://scoala12bucuresti.ro/site/wp-content/uploads/2026/06/Anunt.pdf"
+      },
+      {
+        "label": "Săli",
+        "href": "https://scoala12bucuresti.ro/site/wp-content/uploads/2026/06/Sali.pdf"
+      },
+      {
+        "label": "Proba orală",
+        "href": "https://scoala12bucuresti.ro/site/wp-content/uploads/2026/06/Oral.pdf"
+      }
+    ]
+  },
+  {
+    "id": "post-tinerii-nostri-aleg-viata",
+    "slug": "tinerii-nostri-aleg-viata",
+    "date": "2026-02-15",
+    "category": "Anunțuri",
+    "cover": {
+      "src": "/media/afis-inscrieri.jpeg",
+      "alt": "Afișul campaniei „Tinerii noștri aleg viața”"
+    },
+    "ro": {
+      "title": "Tinerii noștri aleg viața",
+      "summary": "Campanie de prevenție la care participă elevii școlii.",
+      "bodyHtml": "<p>Elevii școlii noastre se alătură campaniei „Tinerii noștri aleg viața”. Afișul campaniei este prezentat alături.</p>"
+    },
+    "en": {
+      "title": "Our young people choose life",
+      "summary": "A prevention campaign our students take part in.",
+      "bodyHtml": "<p>Our students are joining the campaign “Our young people choose life”. The campaign poster is shown alongside.</p>"
+    },
+    "translationReviewed": false
+  },
+  {
+    "id": "post-structura-an-scolar",
+    "slug": "structura-anului-scolar-2025-2026",
+    "date": "2025-12-01",
+    "category": "Anunțuri",
+    "cover": {
+      "src": "/media/structura-anului-scolar-2025-2026.png",
+      "alt": "Structura anului școlar 2025–2026"
+    },
+    "ro": {
+      "title": "Structura anului școlar 2025–2026",
+      "summary": "Calendarul modulelor, vacanțelor și evaluărilor.",
+      "bodyHtml": "<p>Structura anului școlar 2025–2026 este prezentată în imaginea alăturată.</p>"
+    },
+    "en": {
+      "title": "School year structure 2025–2026",
+      "summary": "The calendar of modules, holidays and assessments.",
+      "bodyHtml": "<p>The structure of the 2025–2026 school year is shown in the image.</p>"
+    },
+    "translationReviewed": false
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "name": "scoala-herastrau",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.3"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && pagefind --site .vercel/output/static",
+    "preview": "astro preview",
+    "check": "astro check",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3",
+    "@astrojs/vercel": "^8",
+    "astro": "^5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0",
+    "@tailwindcss/vite": "^4",
+    "happy-dom": "^21.0.4",
+    "pagefind": "^1",
+    "prettier": "^3",
+    "prettier-plugin-astro": "^0",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vitest": "^3"
+  }
+}

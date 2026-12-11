@@ -1,0 +1,126 @@
+{
+  "year": "2026–2027",
+  "period": {
+    "ro": "Conform calendarului național al înscrierii în învățământul primar",
+    "en": "According to the national primary school enrollment calendar"
+  },
+  "translationReviewed": false,
+  "steps": [
+    {
+      "ro": {
+        "title": "Verifică perioada",
+        "text": "Consultă calendarul înscrierii (Ordin MEC nr. 3334/26.02.2026) și criteriile specifice de departajare ale școlii."
+      },
+      "en": {
+        "title": "Check the dates",
+        "text": "Read the enrollment calendar (Ministerial Order no. 3334/26.02.2026) and the school's specific tie-break criteria."
+      }
+    },
+    {
+      "ro": {
+        "title": "Pregătește actele",
+        "text": "Descarcă și completează anexele din metodologie (recomandare grădiniță, evaluare C.M.B.R.A.E., declarație pe propria răspundere), dacă este cazul."
+      },
+      "en": {
+        "title": "Prepare the documents",
+        "text": "Download and fill in the annexes of the methodology (kindergarten recommendation, C.M.B.R.A.E. assessment, sworn statement), where applicable."
+      }
+    },
+    {
+      "ro": {
+        "title": "Depune dosarul",
+        "text": "Predă dosarul la secretariatul școlii, în programul cu publicul."
+      },
+      "en": {
+        "title": "Submit the file",
+        "text": "Hand in the file at the school secretariat during public hours."
+      }
+    },
+    {
+      "ro": {
+        "title": "Cere ajutor",
+        "text": "În perioada înscrierilor poți suna TelVerde 0800 816 021 (luni–joi 8:00–16:30, vineri 8:00–14:00)."
+      },
+      "en": {
+        "title": "Get help",
+        "text": "During enrollment periods you can call the toll-free line 0800 816 021 (Mon–Thu 8:00–16:30, Fri 8:00–14:00)."
+      }
+    }
+  ],
+  "groups": [
+    {
+      "title": { "ro": "Legislație", "en": "Legislation" },
+      "links": [
+        {
+          "label": "Ordin ME nr. 4019/15.03.2024 – Metodologia de înscriere în învățământul primar",
+          "href": "http://ismb.edu.ro/documente/clasa0/2026/OME_nr_4019_15_03_2024_Metodologie_inscriere_inv_primar_24_25.pdf"
+        },
+        {
+          "label": "Ordin MEC nr. 3334/26.02.2026 – Calendarul înscrierii 2026–2027",
+          "href": "http://ismb.edu.ro/documente/clasa0/2026/Calendarul_inscrierii_invatamantul_primar_2026_2027.pdf"
+        }
+      ]
+    },
+    {
+      "title": { "ro": "Criterii și plan de măsuri", "en": "Criteria and action plan" },
+      "links": [
+        {
+          "label": "Criteriile specifice de departajare ale școlii 2026–2027",
+          "href": "https://scoala12bucuresti.ro/site/wp-content/uploads/2026/03/SKM_C22726031615290.pdf"
+        },
+        {
+          "label": "Plan de măsuri pentru organizarea înscrierii 2026–2027",
+          "href": "http://ismb.edu.ro/documente/clasa0/2026/plan_masuri_inscriere_2026_2027.pdf"
+        }
+      ]
+    },
+    {
+      "title": { "ro": "Amânarea înscrierii", "en": "Postponing enrollment" },
+      "links": [
+        {
+          "label": "Anunț privind amânarea înscrierii",
+          "href": "http://ismb.edu.ro/documente/clasa0/2026/anunt_amanare_inscriere.pdf"
+        },
+        {
+          "label": "Cerere privind amânarea înscrierii",
+          "href": "http://ismb.edu.ro/documente/clasa0/2026/cerere_amanare_inscriere.pdf"
+        }
+      ]
+    },
+    {
+      "title": { "ro": "Documente utile", "en": "Useful documents" },
+      "links": [
+        {
+          "label": "Anexa 1 – solicitare recomandare din partea unității preșcolare",
+          "href": "http://ismb.edu.ro/documente/clasa0/2026/ANEXA_1.pdf"
+        },
+        {
+          "label": "Anexa 2 – cerere evaluare C.M.B.R.A.E.",
+          "href": "http://ismb.edu.ro/documente/clasa0/2026/ANEXA_2_CMBRAE.pdf"
+        },
+        {
+          "label": "Anexa 3 – declarație pe propria răspundere (părinte)",
+          "href": "http://ismb.edu.ro/documente/clasa0/2026/ANEXA_3.pdf"
+        },
+        {
+          "label": "Precizări C.M.B.R.A.E. privind evaluarea copiilor",
+          "href": "http://ismb.edu.ro/documente/clasa0/2026/Precizari_CMBRAE_evaluare_CP_2026.pdf"
+        }
+      ]
+    }
+  ],
+  "phoneNote": {
+    "ro": "Informațiile sunt în curs de actualizare.",
+    "en": "The information is being updated."
+  },
+  "admissions": [
+    {
+      "slug": "clasa-a-v-a-engleza",
+      "title": {
+        "ro": "Admitere în clasa a V-a – engleză intensiv",
+        "en": "Admission to 5th grade – intensive English"
+      },
+      "href": "/noutati/admitere-clasa-a-v-a-engleza-intensiv-2026-2027/"
+    }
+  ]
+}

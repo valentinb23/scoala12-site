@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { getPage } from '../lib/content';
+import { loc } from '../lib/i18n';
+import type { Lang } from '../lib/types';
+import type { Route } from '../lib/routes';
+
+const { lang, route } = Astro.props as { lang: Lang; route: Route };
+const page = getPage(route.slug as string)!;
+const { fields, fallback } = loc(page, lang);
+---
+
+<Base lang={lang} path={route.path} title={fields.title} fallback={fallback}>
+  <article class="wrap max-w-3xl py-10">
+    <h1 class="text-4xl font-extrabold">{fields.title}</h1>
+    <div class="prose-school mt-6" set:html={fields.bodyHtml} />
+  </article>
+</Base>

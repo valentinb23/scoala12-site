@@ -1,0 +1,7 @@
+dist
+.vercel
+.astro
+node_modules
+content-src
+studio
+package-lock.json

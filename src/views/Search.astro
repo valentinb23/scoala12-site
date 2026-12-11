@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import { t } from '../i18n/ui';
+import type { Lang } from '../lib/types';
+import type { Route } from '../lib/routes';
+
+const { lang, route } = Astro.props as { lang: Lang; route: Route };
+---
+
+<Base lang={lang} path={route.path} title={t(lang, 'search')} indexed={false}>
+  <div class="wrap max-w-3xl py-10">
+    <h1 class="text-4xl font-extrabold">{t(lang, 'search')}</h1>
+    <label class="block mt-6">
+      <span class="sr-only">{t(lang, 'search')}</span>
+      <input
+        id="q"
+        type="search"
+        placeholder={t(lang, 'searchPlaceholder')}
+        class="w-full rounded-full border-2 border-line bg-card px-5 py-3 text-lg"
+        autocomplete="off"
+      />
+    </label>
+    <p id="status" class="mt-3 text-muted" role="status"></p>
+    <ul id="results" class="mt-4 space-y-3"></ul>
+  </div>
+  <script
+    define:vars={{ empty: t(lang, 'searchEmpty'), unavailable: t(lang, 'searchNeedsBuild'), lang }}
+  >
+    const q = document.getElementById('q');
+    const out = document.getElementById('results');
+    const status = document.getElementById('status');
+    let pf;
+    async function load() {
+      if (pf) return pf;
+      try {
+        pf = await import(/* @vite-ignore */ '/pagefind/pagefind.js');
+        await pf.options({ baseUrl: '/' });
+      } catch {
+        pf = null;
+      }
+      return pf;
+    }
+    let timer;
+    q.addEventListener('input', () => {
+      clearTimeout(timer);
+      timer = setTimeout(async () => {
+        const term = q.value.trim();
+        out.replaceChildren();
+        if (term.length < 2) {
+          status.textContent = '';
+          return;
+        }
+        const p = await load();
+        if (!p) {
+          status.textContent = unavailable;
+          return;
+        }
+        const res = await p.search(term);
+        const items = await Promise.all(res.results.slice(0, 20).map((r) => r.data()));
+        status.textContent = items.length ? '' : empty;
+        for (const it of items) {
+          const li = document.createElement('li');
+          li.className = 'card !p-4';
+          const a = document.createElement('a');
+          a.href = it.url;
+          a.className = 'font-extrabold text-brand underline';
+          a.textContent = it.meta.title || it.url;
+          const sp = document.createElement('p');
+          sp.className = 'text-muted text-sm';
+          sp.innerHTML = it.excerpt;
+          li.append(a, sp);
+          out.append(li);
+        }
+      }, 200);
+    });
+  </script>
+</Base>

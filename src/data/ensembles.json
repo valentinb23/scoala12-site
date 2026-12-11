@@ -1,0 +1,62 @@
+[
+  {
+    "id": "ens-roata-soarelui",
+    "slug": "roata-soarelui",
+    "ro": {
+      "title": "Roata soarelui",
+      "summary": "Ansamblul școlii a participat la festivaluri internaționale.",
+      "bodyHtml": "<p>Ansamblul „Roata soarelui” a purtat tradițiile românești la festivaluri din Praga (2011), Rimini (2012), Paris (2013) și San Remo (2023).</p>"
+    },
+    "en": {
+      "title": "Roata soarelui (The Sun Wheel)",
+      "summary": "The school ensemble has taken part in international festivals.",
+      "bodyHtml": "<p>The “Roata soarelui” ensemble has carried Romanian traditions to festivals in Prague (2011), Rimini (2012), Paris (2013) and San Remo (2023).</p>"
+    },
+    "translationReviewed": false,
+    "videos": [
+      {
+        "id": "8cJTmB5e184",
+        "title": "Roata soarelui – festival",
+        "containsChildren": true,
+        "approvedByPrincipal": false
+      },
+      {
+        "id": "doWTlgr3gYU",
+        "title": "Roata soarelui – spectacol",
+        "containsChildren": true,
+        "approvedByPrincipal": false
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "ens-muguri-romanesti",
+    "slug": "muguri-romanesti",
+    "ro": {
+      "title": "Muguri Românești",
+      "summary": "Ansamblu de tradiții românești al școlii.",
+      "bodyHtml": "<p>Ansamblul „Muguri Românești” a participat, printre altele, la Festivalul Lido di Jesolo și la o emisiune televizată. Descriere de completat de către școală.</p>"
+    },
+    "en": {
+      "title": "Muguri Românești (Romanian Buds)",
+      "summary": "The school's Romanian traditions ensemble.",
+      "bodyHtml": "<p>The “Muguri Românești” ensemble has taken part in the Lido di Jesolo Festival and a television programme, among others. Description to be completed by the school.</p>"
+    },
+    "translationReviewed": false,
+    "videos": [
+      {
+        "id": "GuUniJSy9lk",
+        "title": "Muguri Românești – film 1",
+        "containsChildren": true,
+        "approvedByPrincipal": false
+      },
+      {
+        "id": "x2MedHXtYcg",
+        "title": "Muguri Românești – film 2",
+        "containsChildren": true,
+        "approvedByPrincipal": false
+      }
+    ],
+    "images": []
+  }
+]

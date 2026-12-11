@@ -1,0 +1,32 @@
+---
+import { activeBanner, getSettings } from '../lib/content';
+import { pick } from '../lib/i18n';
+import { localizedPath } from '../lib/i18n';
+import type { Lang } from '../lib/types';
+
+const { lang } = Astro.props as { lang: Lang };
+const banner = getSettings().banner;
+// A static build cannot expire the banner by itself; the client script re-checks start/end.
+const active = activeBanner(banner, new Date());
+---
+
+{
+  active && (
+    <div
+      class="bg-brand-solid text-on-brand text-center px-4 py-2 font-bold"
+      data-banner
+      data-start={banner.start}
+      data-end={banner.end}
+      role="region"
+      aria-label="Anunț"
+    >
+      {active.link ? (
+        <a class="underline" href={localizedPath(active.link, lang)}>
+          {pick(active.text as { ro: string; en?: string }, lang)}
+        </a>
+      ) : (
+        pick(active.text as { ro: string; en?: string }, lang)
+      )}
+    </div>
+  )
+}

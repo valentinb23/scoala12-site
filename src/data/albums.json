@@ -1,0 +1,36 @@
+[
+  {
+    "id": "album-cladirea-scolii",
+    "slug": "cladirea-scolii",
+    "date": "2025-01-01",
+    "ro": { "title": "Clădirea școlii" },
+    "en": { "title": "The school building" },
+    "translationReviewed": false,
+    "images": [
+      {
+        "src": "https://scoala12bucuresti.ro/files/istoric/scoala12.jpg",
+        "alt": "Clădirea Școlii Gimnaziale Herăstrău"
+      }
+    ]
+  },
+  {
+    "id": "album-san-remo-2023",
+    "slug": "san-remo-2023",
+    "date": "2023-10-01",
+    "containsChildren": true,
+    "approvedByPrincipal": false,
+    "ro": { "title": "San Remo 2023" },
+    "en": { "title": "San Remo 2023" },
+    "translationReviewed": false,
+    "images": [
+      {
+        "src": "https://scoala12bucuresti.ro/site/wp-content/uploads/2024/04/San-Remo-2023.jpeg",
+        "alt": "Ansamblul școlii la San Remo, 2023"
+      },
+      {
+        "src": "https://scoala12bucuresti.ro/site/wp-content/uploads/2024/04/San-Remo-2023-1.jpeg",
+        "alt": "Elevi la festivalul din San Remo, 2023"
+      }
+    ]
+  }
+]

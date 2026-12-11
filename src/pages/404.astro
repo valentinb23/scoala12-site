@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { t } from '../i18n/ui';
+import { localizedPath } from '../lib/i18n';
+---
+
+<Base lang="ro" path="/404/" title={t('ro', 'notFoundTitle')} noindex indexed={false}>
+  <div class="wrap max-w-2xl py-16 text-center">
+    <h1 class="text-4xl font-extrabold">{t('ro', 'notFoundTitle')}</h1>
+    <p class="mt-4 text-lg text-muted">{t('ro', 'notFoundText')}</p>
+    <div class="mt-8 flex justify-center gap-4">
+      <a class="btn" href={localizedPath('/', 'ro')}>{t('ro', 'homeLabel')}</a>
+      <a class="btn btn-ghost" href={localizedPath('/cautare/', 'ro')}>{t('ro', 'search')}</a>
+    </div>
+  </div>
+</Base>

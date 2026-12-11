@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import { getPosts, getUpcomingEvents, paginate } from '../lib/content';
+import { formatDate, loc, localizedPath } from '../lib/i18n';
+import { POSTS_PER_PAGE, type Route } from '../lib/routes';
+import { t } from '../i18n/ui';
+import type { Lang } from '../lib/types';
+
+const { lang, route } = Astro.props as { lang: Lang; route: Route };
+const { items, page, totalPages } = paginate(getPosts(), route.page ?? 1, POSTS_PER_PAGE);
+const events = getUpcomingEvents(new Date());
+const pageUrl = (n: number) => localizedPath(n === 1 ? '/noutati/' : `/noutati/pagina/${n}/`, lang);
+---
+
+<Base lang={lang} path={route.path} title={t(lang, 'news')}>
+  <div class="wrap py-10">
+    <h1 class="text-4xl font-extrabold">{t(lang, 'news')}</h1>
+    <div class="mt-6 grid gap-8 lg:grid-cols-3">
+      <div class="lg:col-span-2 grid gap-4 sm:grid-cols-2">
+        {items.map((p) => <PostCard post={p} lang={lang} />)}
+      </div>
+      <aside>
+        <h2 class="text-2xl font-extrabold mb-3">{t(lang, 'upcoming')}</h2>
+        <ul class="space-y-3">
+          {
+            events.length === 0 ? (
+              <li class="text-muted">{t(lang, 'noEvents')}</li>
+            ) : (
+              events.map((e) => (
+                <li class="card">
+                  <time class="text-sm font-bold text-muted" datetime={e.start}>
+                    {formatDate(e.start, lang)}
+                  </time>
+                  <p class="font-extrabold">{loc(e, lang).fields.title}</p>
+                </li>
+              ))
+            )
+          }
+        </ul>
+      </aside>
+    </div>
+    {
+      totalPages > 1 && (
+        <nav class="mt-8 flex gap-4 items-center" aria-label="Paginare">
+          {page > 1 && (
+            <a class="btn btn-ghost" href={pageUrl(page - 1)}>
+              ← {t(lang, 'prev')}
+            </a>
+          )}
+          <span>
+            {t(lang, 'page')} {page}/{totalPages}
+          </span>
+          {page < totalPages && (
+            <a class="btn btn-ghost" href={pageUrl(page + 1)}>
+              {t(lang, 'next')} →
+            </a>
+          )}
+        </nav>
+      )
+    }
+  </div>
+</Base>

@@ -1,0 +1,16 @@
+node_modules
+dist
+.vercel
+.astro
+content-src/files
+content-src/pages
+.env
+.env.*
+!.env.example
+studio/node_modules
+studio/dist
+studio/.sanity
+.DS_Store
+*.log
+coverage
+.vscode

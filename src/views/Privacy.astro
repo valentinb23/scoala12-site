@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import { t } from '../i18n/ui';
+import type { Lang } from '../lib/types';
+import type { Route } from '../lib/routes';
+
+const { lang, route } = Astro.props as { lang: Lang; route: Route };
+const ro = lang === 'ro';
+---
+
+<Base lang={lang} path={route.path} title={t(lang, 'privacy')}>
+  <div class="wrap max-w-3xl py-10 prose-school">
+    <h1 class="text-4xl font-extrabold">{t(lang, 'privacy')}</h1>
+    {
+      ro ? (
+        <>
+          <p>
+            Acest site nu folosește cookie-uri de urmărire și nu încarcă servicii externe până nu
+            apeși pe ele (de exemplu, videoclipurile YouTube).
+          </p>
+          <h2>Formularul de contact și newsletter</h2>
+          <p>
+            Folosim numele, adresa de e-mail și mesajul tău doar pentru a-ți răspunde, respectiv
+            pentru a-ți trimite noutățile școlii, după confirmarea abonării. Te poți dezabona
+            oricând. Detalii:{' '}
+            <a href="/docs/Nota-de-informare-privind-prelucrarea-datelor-cu-caracter-personal.pdf">
+              nota de informare GDPR
+            </a>
+            .
+          </p>
+          <h2>Fotografii și filme cu copii</h2>
+          <p>Imaginile cu copii se publică numai după aprobarea directorului școlii.</p>
+        </>
+      ) : (
+        <>
+          <p>
+            This site uses no tracking cookies and loads no external services until you click them
+            (for example, YouTube videos).
+          </p>
+          <h2>Contact form and newsletter</h2>
+          <p>
+            We use your name, email and message only to reply to you, and to send school news after
+            you confirm your subscription. You can unsubscribe at any time. Details:{' '}
+            <a href="/docs/Nota-de-informare-privind-prelucrarea-datelor-cu-caracter-personal.pdf">
+              GDPR notice (Romanian)
+            </a>
+            .
+          </p>
+          <h2>Photos and videos of children</h2>
+          <p>Images of children are published only after approval by the school principal.</p>
+        </>
+      )
+    }
+  </div>
+</Base>

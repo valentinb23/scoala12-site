@@ -1,0 +1,36 @@
+---
+import { t } from '../i18n/ui';
+import type { Lang } from '../lib/types';
+
+const { lang } = Astro.props as { lang: Lang };
+---
+
+<form class="card mt-6 space-y-3" method="post" action="/api/newsletter" data-ajax novalidate>
+  <h2 class="font-extrabold text-lg">{t(lang, 'newsletter')}</h2>
+  <p class="text-sm text-muted">{t(lang, 'newsletterText')}</p>
+  <input type="hidden" name="lang" value={lang} />
+  <input type="hidden" name="t" value="" />
+  <label class="block">
+    <span class="font-bold">{t(lang, 'formEmail')}</span>
+    <input
+      name="email"
+      type="email"
+      required
+      maxlength="200"
+      autocomplete="email"
+      class="mt-1 w-full rounded-xl border-2 border-line bg-bg px-3 py-2"
+    />
+    <p data-error="email" hidden class="mt-1 text-sm font-bold text-ink" role="alert"></p>
+  </label>
+  <div class="absolute -left-[9999px]" aria-hidden="true">
+    <label>Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+  </div>
+  <label class="flex gap-2 items-start text-sm">
+    <input type="checkbox" name="consent" value="yes" required class="mt-1" />
+    <span>{t(lang, 'formConsent')}</span>
+  </label>
+  <p data-error="consent" hidden class="mt-1 text-sm font-bold text-ink" role="alert"></p>
+  <button class="btn" type="submit">{t(lang, 'subscribe')}</button>
+  <p data-ok hidden class="font-bold text-ink" role="status">{t(lang, 'newsletterThanks')}</p>
+  <p data-fail hidden class="font-bold text-ink" role="alert">{t(lang, 'formError')}</p>
+</form>

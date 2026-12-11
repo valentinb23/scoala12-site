@@ -1,0 +1,113 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import { getPosts, getUpcomingEvents } from '../lib/content';
+import { formatDate, loc, localizedPath } from '../lib/i18n';
+import { t } from '../i18n/ui';
+import type { Lang } from '../lib/types';
+import type { Route } from '../lib/routes';
+
+const { lang } = Astro.props as { lang: Lang; route: Route };
+const posts = getPosts().slice(0, 3);
+const events = getUpcomingEvents(new Date()).slice(0, 4);
+const quick = [
+  {
+    href: '/inscriere/',
+    ro: 'Înscriere în clasa pregătitoare',
+    en: 'Enroll in the preparatory class',
+    icon: '🎒',
+    bg: 'bg-yellow text-on-yellow',
+  },
+  {
+    href: '/profesori/',
+    ro: 'Cunoaște profesorii',
+    en: 'Meet the teachers',
+    icon: '🍎',
+    bg: 'bg-green text-on-green',
+  },
+  {
+    href: '/documente/',
+    ro: 'Documente și regulamente',
+    en: 'Documents and regulations',
+    icon: '📄',
+    bg: 'bg-card',
+  },
+  {
+    href: '/contact/',
+    ro: 'Contact și program',
+    en: 'Contact and hours',
+    icon: '📍',
+    bg: 'bg-card',
+  },
+];
+---
+
+<Base lang={lang} path="/" title={t(lang, 'heroTitle')} description={t(lang, 'heroText')}>
+  <section class="wrap grid items-center gap-8 py-12 md:grid-cols-2">
+    <div>
+      <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">{t(lang, 'heroTitle')}</h1>
+      <p class="mt-4 text-lg text-muted">{t(lang, 'heroText')}</p>
+      <div class="mt-6 flex flex-wrap gap-4">
+        <a class="btn" href={localizedPath('/inscriere/', lang)}>{t(lang, 'enrollCta')}</a>
+        <a class="btn btn-ghost" href={localizedPath('/scoala/prezentare/', lang)}
+          >{t(lang, 'about')}</a
+        >
+      </div>
+    </div>
+    <img
+      src="/illustrations/backpack.png"
+      alt=""
+      width="420"
+      height="320"
+      class="mx-auto w-full max-w-sm"
+    />
+  </section>
+
+  <section class="wrap grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Link-uri rapide">
+    {
+      quick.map((q) => (
+        <a
+          href={localizedPath(q.href, lang)}
+          class={`card ${q.bg} font-extrabold text-lg flex flex-col gap-2 hover:-translate-y-1 transition-transform`}
+        >
+          <span class="text-3xl" aria-hidden="true">
+            {q.icon}
+          </span>
+          {q[lang]}
+        </a>
+      ))
+    }
+  </section>
+
+  <section class="wrap mt-14 grid gap-8 lg:grid-cols-3">
+    <div class="lg:col-span-2">
+      <h2 class="text-2xl font-extrabold mb-4">{t(lang, 'latestNews')}</h2>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {posts.map((p) => <PostCard post={p} lang={lang} />)}
+      </div>
+      <a class="inline-block mt-4 font-bold text-brand" href={localizedPath('/noutati/', lang)}
+        >{t(lang, 'allNews')} →</a
+      >
+    </div>
+    <aside>
+      <h2 class="text-2xl font-extrabold mb-4">{t(lang, 'upcoming')}</h2>
+      <ul class="space-y-3">
+        {
+          events.length === 0 ? (
+            <li class="text-muted">{t(lang, 'noEvents')}</li>
+          ) : (
+            events.map((e) => (
+              <li class="card">
+                <p class="text-sm font-bold text-muted">
+                  <time datetime={e.start}>{formatDate(e.start, lang)}</time>
+                </p>
+                <p class="font-extrabold">{loc(e, lang).fields.title}</p>
+                <p class="text-sm text-muted">{e.place}</p>
+              </li>
+            ))
+          )
+        }
+      </ul>
+    </aside>
+  </section>
+</Base>

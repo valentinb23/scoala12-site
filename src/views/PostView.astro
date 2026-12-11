@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { getPost } from '../lib/content';
+import { formatDate, loc, localizedPath } from '../lib/i18n';
+import { t } from '../i18n/ui';
+import type { Lang } from '../lib/types';
+import type { Route } from '../lib/routes';
+
+const { lang, route } = Astro.props as { lang: Lang; route: Route };
+const post = getPost(route.slug as string)!;
+const { fields, fallback } = loc(post, lang);
+---
+
+<Base
+  lang={lang}
+  path={route.path}
+  title={fields.title}
+  description={fields.summary}
+  fallback={fallback}
+>
+  <article class="wrap max-w-3xl py-10">
+    <a class="text-brand font-bold" href={localizedPath('/noutati/', lang)}>← {t(lang, 'news')}</a>
+    <h1 class="mt-3 text-4xl font-extrabold">{fields.title}</h1>
+    <p class="mt-2 text-muted">
+      <time datetime={post.date}>{formatDate(post.date, lang)}</time> · {post.category}
+    </p>
+    {
+      post.cover && (
+        <img
+          src={post.cover.src}
+          alt={post.cover.alt}
+          class="mt-6 rounded-2xl w-full max-h-[560px] object-contain bg-card"
+        />
+      )
+    }
+    <div class="prose-school mt-6" set:html={fields.bodyHtml} />
+    {
+      post.attachments && post.attachments.length > 0 && (
+        <section class="card mt-8">
+          <h2 class="font-extrabold text-lg">{t(lang, 'attachments')}</h2>
+          <ul class="mt-2 space-y-1">
+            {post.attachments.map((a) => (
+              <li>
+                <a class="text-brand underline" href={a.href} rel="noopener">
+                  {a.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </article>
+</Base>

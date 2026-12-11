@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+import { getSettings } from '../lib/content';
+import { t } from '../i18n/ui';
+import type { Lang } from '../lib/types';
+import type { Route } from '../lib/routes';
+
+const { lang, route } = Astro.props as { lang: Lang; route: Route };
+const s = getSettings();
+const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(s.mapQuery)}&output=embed`;
+const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.mapQuery)}`;
+---
+
+<Base lang={lang} path={route.path} title={t(lang, 'contact')}>
+  <div class="wrap py-10">
+    <h1 class="text-4xl font-extrabold">{t(lang, 'contact')}</h1>
+    <div class="mt-6 grid gap-8 md:grid-cols-2">
+      <div class="space-y-6">
+        <section class="card">
+          <h2 class="font-extrabold text-lg">{t(lang, 'address')}</h2>
+          <address class="not-italic">{s.address}</address>
+          <h2 class="font-extrabold text-lg mt-4">{t(lang, 'phone')}</h2>
+          <a class="text-brand underline" href={`tel:${s.phone.replace(/\D/g, '')}`}>{s.phone}</a>
+          <h2 class="font-extrabold text-lg mt-4">{t(lang, 'email')}</h2>
+          <a class="text-brand underline" href={`mailto:${s.email}`}>{s.email}</a>
+        </section>
+        <section class="card">
+          <h2 class="font-extrabold text-lg">{t(lang, 'schedule')}</h2>
+          <ul class="mt-2">
+            {
+              s.schedule.map((d) => (
+                <li class="flex justify-between gap-4">
+                  <>
+                    <span>{d.day[lang]}</span>
+                    <span class="text-muted">{d.hours[lang]}</span>
+                  </>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+        <section>
+          <h2 class="sr-only">{t(lang, 'map')}</h2>
+          <iframe
+            title={t(lang, 'map')}
+            src={mapSrc}
+            loading="lazy"
+            class="w-full h-64 rounded-2xl border-0"></iframe>
+          <a class="text-brand underline" href={mapLink} rel="noopener">{t(lang, 'openMap')}</a>
+        </section>
+      </div>
+      <div>
+        <form class="card space-y-4" method="post" action="/api/contact" data-ajax novalidate>
+          <input type="hidden" name="lang" value={lang} />
+          <input type="hidden" name="t" value="" />
+          <label class="block">
+            <span class="font-bold">{t(lang, 'formName')}</span>
+            <input
+              name="name"
+              required
+              maxlength="100"
+              autocomplete="name"
+              class="mt-1 w-full rounded-xl border-2 border-line bg-bg px-3 py-2"
+            />
+            <p data-error="name" hidden class="mt-1 text-sm font-bold text-ink" role="alert"></p>
+          </label>
+          <label class="block">
+            <span class="font-bold">{t(lang, 'formEmail')}</span>
+            <input
+              name="email"
+              type="email"
+              required
+              maxlength="200"
+              autocomplete="email"
+              class="mt-1 w-full rounded-xl border-2 border-line bg-bg px-3 py-2"
+            />
+            <p data-error="email" hidden class="mt-1 text-sm font-bold text-ink" role="alert"></p>
+          </label>
+          <label class="block">
+            <span class="font-bold">{t(lang, 'formMessage')}</span>
+            <textarea
+              name="message"
+              required
+              minlength="10"
+              maxlength="3000"
+              rows="6"
+              class="mt-1 w-full rounded-xl border-2 border-line bg-bg px-3 py-2"></textarea>
+            <p data-error="message" hidden class="mt-1 text-sm font-bold text-ink" role="alert"></p>
+          </label>
+          <div class="absolute -left-[9999px]" aria-hidden="true">
+            <label>Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+          </div>
+          <label class="flex gap-2 items-start text-sm">
+            <input type="checkbox" name="consent" value="yes" required class="mt-1" />
+            <span>{t(lang, 'formConsent')}</span>
+          </label>
+          <p data-error="consent" hidden class="mt-1 text-sm font-bold text-ink" role="alert"></p>
+          <button class="btn" type="submit">{t(lang, 'formSend')}</button>
+          <p data-ok hidden class="font-bold text-ink" role="status">✓ {t(lang, 'formThanks')}</p>
+          <p data-fail hidden class="font-bold text-ink" role="alert">{t(lang, 'formError')}</p>
+        </form>
+        <NewsletterForm lang={lang} />
+      </div>
+    </div>
+  </div>
+</Base>

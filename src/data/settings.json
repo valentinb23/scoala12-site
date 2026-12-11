@@ -1,0 +1,37 @@
+{
+  "name": "Școala Gimnazială Nr. 12 „Herăstrău”",
+  "address": "Strada Borșa, Nr. 27, Sector 1, București",
+  "phone": "021.232.66.13",
+  "email": "scoala12@gmail.com",
+  "mapQuery": "Strada Borșa 27, Sector 1, București",
+  "schedule": [
+    {
+      "day": { "ro": "Luni", "en": "Monday" },
+      "hours": { "ro": "14:00–16:00", "en": "2:00–4:00 pm" }
+    },
+    {
+      "day": { "ro": "Marți", "en": "Tuesday" },
+      "hours": { "ro": "09:00–11:00", "en": "9:00–11:00 am" }
+    },
+    {
+      "day": { "ro": "Miercuri", "en": "Wednesday" },
+      "hours": { "ro": "14:00–16:00", "en": "2:00–4:00 pm" }
+    },
+    {
+      "day": { "ro": "Joi", "en": "Thursday" },
+      "hours": { "ro": "09:00–11:00", "en": "9:00–11:00 am" }
+    },
+    {
+      "day": { "ro": "Vineri", "en": "Friday" },
+      "hours": { "ro": "Nu se lucrează cu publicul", "en": "Closed to the public" }
+    }
+  ],
+  "banner": {
+    "enabled": false,
+    "text": {
+      "ro": "Înscrieri deschise – află pașii și documentele necesare",
+      "en": "Enrollment open – see the steps and required documents"
+    },
+    "link": "/inscriere/"
+  }
+}

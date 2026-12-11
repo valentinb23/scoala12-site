@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import { getTeachers } from '../lib/content';
+import { t } from '../i18n/ui';
+import type { Lang } from '../lib/types';
+import type { Route } from '../lib/routes';
+
+const { lang, route } = Astro.props as { lang: Lang; route: Route };
+const teachers = getTeachers();
+const levels = {
+  conducere: t(lang, 'levelConducere'),
+  primar: t(lang, 'levelPrimar'),
+  gimnazial: t(lang, 'levelGimnazial'),
+} as const;
+---
+
+<Base lang={lang} path={route.path} title={t(lang, 'teachers')}>
+  <div class="wrap py-10" data-filter-root>
+    <h1 class="text-4xl font-extrabold">{t(lang, 'teachers')}</h1>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <label class="flex-1 min-w-60">
+        <span class="sr-only">{t(lang, 'teachersSearch')}</span>
+        <input
+          type="search"
+          data-filter="q"
+          placeholder={t(lang, 'teachersSearch')}
+          class="w-full rounded-full border-2 border-line bg-card px-4 py-2"
+        />
+      </label>
+      <label>
+        <span class="sr-only">{t(lang, 'allLevels')}</span>
+        <select data-filter="level" class="rounded-full border-2 border-line bg-card px-4 py-2">
+          <option value="">{t(lang, 'allLevels')}</option>
+          {Object.entries(levels).map(([k, v]) => <option value={k}>{v}</option>)}
+        </select>
+      </label>
+    </div>
+    <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        teachers.map((p) => (
+          <li
+            class="card !p-4"
+            data-item
+            data-level={p.level}
+            data-text={`${p.name} ${p.subjects.join(' ')}`}
+          >
+            <p class="font-extrabold">{p.name}</p>
+            <p class="text-muted text-sm">{p.subjects.join(', ')}</p>
+            <p class="text-xs mt-1 font-bold text-brand">{levels[p.level]}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-6 text-muted" data-empty hidden>{t(lang, 'noResults')}</p>
+  </div>
+</Base>

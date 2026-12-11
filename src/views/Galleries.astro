@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { getAlbums } from '../lib/content';
+import { loc, localizedPath } from '../lib/i18n';
+import { t } from '../i18n/ui';
+import type { Lang } from '../lib/types';
+import type { Route } from '../lib/routes';
+
+const { lang, route } = Astro.props as { lang: Lang; route: Route };
+const albums = getAlbums();
+---
+
+<Base lang={lang} path={route.path} title={t(lang, 'gallery')}>
+  <div class="wrap py-10">
+    <h1 class="text-4xl font-extrabold">{t(lang, 'gallery')}</h1>
+    {albums.length === 0 && <p class="mt-4 text-muted">{t(lang, 'noMedia')}</p>}
+    <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        albums.map((a) => (
+          <li class="card !p-3">
+            <a href={localizedPath(`/galerie/${a.slug}/`, lang)} class="block">
+              <img
+                src={a.images[0]?.src}
+                alt={a.images[0]?.alt ?? ''}
+                loading="lazy"
+                class="rounded-xl w-full h-44 object-cover"
+              />
+              <span class="block mt-2 font-extrabold">{loc(a, lang).fields.title}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>

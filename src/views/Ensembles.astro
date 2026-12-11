@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import { getEnsembles } from '../lib/content';
+import { loc, localizedPath } from '../lib/i18n';
+import { t } from '../i18n/ui';
+import type { Lang } from '../lib/types';
+import type { Route } from '../lib/routes';
+
+const { lang, route } = Astro.props as { lang: Lang; route: Route };
+const list = getEnsembles();
+---
+
+<Base lang={lang} path={route.path} title={t(lang, 'ensembles')}>
+  <div class="wrap py-10">
+    <h1 class="text-4xl font-extrabold">{t(lang, 'ensembles')}</h1>
+    <ul class="mt-6 grid gap-4 md:grid-cols-2">
+      {
+        list.map((e) => {
+          const f = loc(e, lang).fields;
+          return (
+            <li class="card">
+              <h2 class="text-2xl font-extrabold">
+                <a class="hover:underline" href={localizedPath(`/ansambluri/${e.slug}/`, lang)}>
+                  {f.title}
+                </a>
+              </h2>
+              <p class="mt-2 text-muted">{f.summary}</p>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</Base>

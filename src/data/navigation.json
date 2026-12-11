@@ -1,0 +1,42 @@
+[
+  {
+    "label": { "ro": "Înscriere", "en": "Enrollment" },
+    "href": "/inscriere/",
+    "children": [
+      {
+        "label": { "ro": "Clasa pregătitoare", "en": "Preparatory class" },
+        "href": "/inscriere/#clasa-pregatitoare"
+      },
+      {
+        "label": { "ro": "Admitere clasa a V-a", "en": "5th grade admission" },
+        "href": "/inscriere/#admitere"
+      }
+    ]
+  },
+  {
+    "label": { "ro": "Școala", "en": "School" },
+    "href": "/scoala/prezentare/",
+    "children": [
+      { "label": { "ro": "Prezentare", "en": "About us" }, "href": "/scoala/prezentare/" },
+      { "label": { "ro": "Scurt istoric", "en": "History" }, "href": "/scoala/istoric/" },
+      {
+        "label": { "ro": "Ofertă educațională", "en": "Educational offer" },
+        "href": "/scoala/oferta-educationala/"
+      },
+      { "label": { "ro": "Comisii", "en": "Committees" }, "href": "/scoala/comisii/" },
+      { "label": { "ro": "Documente publice", "en": "Public documents" }, "href": "/documente/" }
+    ]
+  },
+  { "label": { "ro": "Profesori", "en": "Teachers" }, "href": "/profesori/" },
+  { "label": { "ro": "Noutăți", "en": "News" }, "href": "/noutati/" },
+  {
+    "label": { "ro": "Viața școlii", "en": "School life" },
+    "href": "/ansambluri/",
+    "children": [
+      { "label": { "ro": "Ansambluri", "en": "Ensembles" }, "href": "/ansambluri/" },
+      { "label": { "ro": "Galerie foto", "en": "Photo gallery" }, "href": "/galerie/" },
+      { "label": { "ro": "Revista școlii", "en": "School magazine" }, "href": "/revista/" }
+    ]
+  },
+  { "label": { "ro": "Contact", "en": "Contact" }, "href": "/contact/" }
+]

@@ -1,0 +1,75 @@
+[
+  {
+    "id": "doc-roi-2024",
+    "title": {
+      "ro": "Regulament de organizare și funcționare 2024–2025",
+      "en": "Organisation and operation regulation 2024–2025"
+    },
+    "category": "Informații publice",
+    "year": "2024",
+    "href": "https://scoala12bucuresti.ro/site/wp-content/uploads/2025/03/Regulament-de-organizare-si-functionare-SC-HERASTRAU-2024-25.pdf"
+  },
+  {
+    "id": "doc-regulament-intern-2024",
+    "title": { "ro": "Regulament intern 2024", "en": "Internal rules 2024" },
+    "category": "Informații publice",
+    "year": "2024",
+    "href": "https://scoala12bucuresti.ro/site/wp-content/uploads/2025/03/REGULAMENT-INTERN-SC.-HERASTRAU-2024.pdf"
+  },
+  {
+    "id": "doc-contract-educational-2024",
+    "title": { "ro": "Contract educațional 2024", "en": "Educational contract 2024" },
+    "category": "Informații publice",
+    "year": "2024",
+    "href": "https://scoala12bucuresti.ro/site/wp-content/uploads/2025/03/CONTRACT-EDUCATIONAL-2024-1.pdf"
+  },
+  {
+    "id": "doc-organigrama",
+    "title": { "ro": "Organigrama școlii", "en": "School organisation chart" },
+    "category": "Informații publice",
+    "year": "2019",
+    "href": "/docs/ORGANIGRAMA-SCOALA-12.pdf",
+    "sizeKb": 476
+  },
+  {
+    "id": "doc-raei-2022-2023",
+    "title": {
+      "ro": "Raport de evaluare internă a calității 2022–2023",
+      "en": "Internal quality assessment report 2022–2023"
+    },
+    "category": "Rapoarte",
+    "year": "2022",
+    "href": "/docs/RAEI-2022-2023.pdf",
+    "sizeKb": 367
+  },
+  {
+    "id": "doc-structura-an-scolar",
+    "title": { "ro": "Structura anului școlar 2025–2026", "en": "School year structure 2025–2026" },
+    "category": "Informații publice",
+    "year": "2025",
+    "href": "/media/structura-anului-scolar-2025-2026.png",
+    "sizeKb": 67
+  },
+  {
+    "id": "doc-gdpr-nota",
+    "title": {
+      "ro": "Notă de informare privind prelucrarea datelor cu caracter personal",
+      "en": "Personal data processing notice"
+    },
+    "category": "GDPR",
+    "year": "2021",
+    "href": "/docs/Nota-de-informare-privind-prelucrarea-datelor-cu-caracter-personal.pdf",
+    "sizeKb": 576
+  },
+  {
+    "id": "doc-pdi-2021-2025",
+    "title": {
+      "ro": "Proiect de dezvoltare instituțională 2021–2025",
+      "en": "Institutional development plan 2021–2025"
+    },
+    "category": "Rapoarte",
+    "year": "2021",
+    "href": "https://scoala12bucuresti.ro/site/wp-content/uploads/2026/08/Herastrau-PDI.pdf",
+    "archived": true
+  }
+]

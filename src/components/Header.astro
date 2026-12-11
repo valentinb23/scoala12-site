@@ -1,0 +1,145 @@
+---
+import { getNavigation } from '../lib/content';
+import { alternatePath, localizedPath, pick } from '../lib/i18n';
+import { t } from '../i18n/ui';
+import type { Lang } from '../lib/types';
+
+interface Props {
+  lang: Lang;
+  path: string;
+}
+const { lang, path } = Astro.props;
+const nav = getNavigation();
+const other: Lang = lang === 'ro' ? 'en' : 'ro';
+const here = localizedPath(path, lang);
+const isCurrent = (href: string) => localizedPath(href.split('#')[0], lang) === here;
+---
+
+<header class="sticky top-0 z-40 bg-bg/95 backdrop-blur border-b border-line">
+  <div class="wrap flex items-center gap-4 py-3">
+    <a href={localizedPath('/', lang)} class="shrink-0" aria-label={t(lang, 'homeLabel')}>
+      <img
+        src="/logo.png"
+        alt="Școala Herăstrău"
+        width="230"
+        height="46"
+        class="h-11 w-auto logo-light"
+      />
+      <img src="/logo-dark.png" alt="" width="230" height="46" class="h-11 w-auto logo-dark" />
+    </a>
+
+    <nav class="hidden lg:flex flex-1 justify-center" aria-label="Principal">
+      <ul class="flex gap-1">
+        {
+          nav.map((item) => (
+            <li class="relative group">
+              <a
+                href={localizedPath(item.href, lang)}
+                aria-current={isCurrent(item.href) ? 'page' : undefined}
+                class="block px-3 py-2 rounded-full font-bold hover:bg-line aria-[current=page]:bg-line"
+              >
+                {pick(item.label as { ro: string; en?: string }, lang)}
+              </a>
+              {item.children && (
+                <ul class="hidden group-hover:block group-focus-within:block absolute left-0 top-full min-w-56 card !p-2">
+                  {item.children.map((c) => (
+                    <li>
+                      <a
+                        href={localizedPath(c.href, lang)}
+                        class="block px-3 py-2 rounded-lg hover:bg-line"
+                      >
+                        {pick(c.label as { ro: string; en?: string }, lang)}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="ml-auto lg:ml-0 flex items-center gap-2">
+      <a
+        href={localizedPath('/cautare/', lang)}
+        class="p-2 rounded-full hover:bg-line"
+        aria-label={t(lang, 'search')}
+      >
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.4"
+          aria-hidden="true"
+          ><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg
+        >
+      </a>
+      <a
+        href={alternatePath(here, other)}
+        hreflang={other}
+        lang={other}
+        class="px-3 py-1.5 rounded-full border-2 border-brand font-extrabold uppercase text-sm"
+        aria-label={`${t(lang, 'language')}: ${other.toUpperCase()}`}
+        data-lang-switch>{other}</a
+      >
+      <button
+        type="button"
+        class="p-2 rounded-full hover:bg-line"
+        data-theme-toggle
+        aria-label={t(lang, 'theme')}
+        aria-pressed="false"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
+          ><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg
+        >
+      </button>
+      <button
+        type="button"
+        class="lg:hidden px-3 py-2 rounded-full bg-brand-solid text-on-brand font-bold"
+        data-menu-open
+        aria-expanded="false"
+        aria-controls="drawer"
+      >
+        {t(lang, 'menu')}
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="drawer"
+    class="lg:hidden fixed inset-0 z-50 bg-bg overflow-y-auto"
+    hidden
+    role="dialog"
+    aria-modal="true"
+    aria-label={t(lang, 'menu')}
+  >
+    <div class="wrap py-4">
+      <button type="button" class="btn btn-ghost mb-4" data-menu-close>{t(lang, 'close')}</button>
+      <ul class="space-y-2">
+        {
+          nav.map((item) => (
+            <li>
+              <a href={localizedPath(item.href, lang)} class="block py-2 text-xl font-extrabold">
+                {pick(item.label as { ro: string; en?: string }, lang)}
+              </a>
+              {item.children && (
+                <ul class="ml-4 border-l-2 border-line pl-4">
+                  {item.children.map((c) => (
+                    <li>
+                      <a href={localizedPath(c.href, lang)} class="block py-1.5">
+                        {pick(c.label as { ro: string; en?: string }, lang)}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</header>

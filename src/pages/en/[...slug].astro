@@ -1,0 +1,14 @@
+---
+import RouteView from '../../views/RouteView.astro';
+import { allRoutes, toParam } from '../../lib/routes';
+
+export function getStaticPaths() {
+  return allRoutes().map((route) => ({
+    params: { slug: toParam(route.path) },
+    props: { route },
+  }));
+}
+const { route } = Astro.props;
+---
+
+<RouteView lang="en" route={route} />
